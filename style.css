@@ -1,0 +1,236 @@
+/* Reset and base styles */
+:root {
+  --accent: #ff6b6b;
+  --accent-2: #4ecdc4;
+  --dark: #0f1724;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --bg: #f6fbff;
+  --glass: rgba(255, 255, 255, 0.7);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #eef7f9);
+  color: var(--dark);
+  line-height: 1.45;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  background: transparent;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo img {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.logo h1 {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+
+nav a {
+  margin-left: 14px;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  align-items: center;
+  padding: 36px 28px;
+}
+.hero-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.95)
+  );
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 28px rgba(15, 23, 36, 0.06);
+}
+.eyebrow {
+  color: var(--muted);
+  font-weight: 600;
+}
+h2 {
+  margin: 6px 0 12px;
+  font-size: 30px;
+  font-family: "Montserrat", sans-serif;
+}
+p.lead {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.btn-row {
+  display: flex;
+  gap: 12px;
+}
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), #ff8a8a);
+  color: white;
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(15, 23, 36, 0.06);
+}
+
+.hero-image {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(15, 23, 36, 0.08);
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* features */
+.features {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+}
+.feature {
+  flex: 1;
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 36, 0.04);
+}
+.feature h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* trainers */
+.trainers {
+  padding: 28px;
+}
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.trainer {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+}
+.trainer img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.trainer h4 {
+  margin: 10px 0 6px;
+}
+.trainer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* schedule & contact */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 28px;
+}
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 36, 0.04);
+}
+ul.schedule {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ul.schedule li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(15, 23, 36, 0.04);
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6edf3;
+  margin-top: 8px;
+}
+form button {
+  margin-top: 12px;
+}
+
+footer {
+  padding: 18px 28px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .trainers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  nav {
+    display: none;
+  }
+  .trainers-grid {
+    grid-template-columns: 1fr;
+  }
+}
